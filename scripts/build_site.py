@@ -946,17 +946,33 @@ def build_all():
         ),
     ]
 
-    starter_tagged = [(s, t, d, dt, "Featured Guides", c) for s, t, d, dt, c in blog_posts]
-    all_posts = starter_tagged + list(PHASE3_POSTS)
+    pub_file = os.path.join(os.path.dirname(__file__), "published_posts.json")
+    drip_posts = []
+    if os.path.exists(pub_file):
+        with open(pub_file, "r", encoding="utf-8") as pf:
+            for item in json.load(pf):
+                drip_posts.append((
+                    item["slug"],
+                    item["title"],
+                    item["desc"],
+                    item.get("published_date", "Dec 24, 2026"),
+                    item.get("category", "Updates"),
+                    item["content_html"],
+                    item.get("image", "assets/images/hero-margalla-boulevard.webp"),
+                ))
+
+    starter_tagged = [(s, t, d, dt, "Featured Guides", c, "assets/images/hero-margalla-boulevard.webp") for s, t, d, dt, c in blog_posts]
+    all_posts = drip_posts + starter_tagged
 
     blog_cards = "\n".join(
         f"""<article class="card" data-blog-cat="{cat}">
+          <img src="../{img}" alt="{ttl}" loading="lazy" style="border-radius:8px;margin-bottom:0.85rem;aspect-ratio:16/9;object-fit:cover;">
           <span class="card-tag">{cat} • {dt}</span>
           <h3>{ttl}</h3>
           <p>{desc}</p>
           <a href="{slug}/index.html">Read Article →</a>
         </article>"""
-        for slug, ttl, desc, dt, cat, _ in all_posts
+        for slug, ttl, desc, dt, cat, _, img in all_posts
     )
 
     blog_hub_body = f"""
@@ -970,11 +986,11 @@ def build_all():
     <section class="section">
       <div class="container" style="margin-bottom:1.75rem;display:flex;gap:0.65rem;flex-wrap:wrap;">
         <button class="btn btn-primary" type="button" data-blog-filter="all">All ({len(all_posts)})</button>
-        <button class="btn btn-outline" type="button" data-blog-filter="Comparisons">Comparisons (15)</button>
-        <button class="btn btn-outline" type="button" data-blog-filter="Routes & Access">Routes &amp; Access (15)</button>
-        <button class="btn btn-outline" type="button" data-blog-filter="Plot & ROI Guides">Plot &amp; ROI Guides (20)</button>
-        <button class="btn btn-outline" type="button" data-blog-filter="Development Updates">Development Updates (15)</button>
-        <button class="btn btn-outline" type="button" data-blog-filter="Featured Guides">Featured (6)</button>
+        <button class="btn btn-outline" type="button" data-blog-filter="Featured Guides">Featured</button>
+        <button class="btn btn-outline" type="button" data-blog-filter="Comparisons">Comparisons</button>
+        <button class="btn btn-outline" type="button" data-blog-filter="Routes & Access">Routes &amp; Access</button>
+        <button class="btn btn-outline" type="button" data-blog-filter="Plot & ROI Guides">Plot &amp; ROI Guides</button>
+        <button class="btn btn-outline" type="button" data-blog-filter="Development Updates">Development Updates</button>
       </div>
       <div class="container grid-3">
         {blog_cards}
@@ -995,7 +1011,7 @@ def build_all():
     )
     urls.append(("/blog/", "0.85", "weekly"))
 
-    for slug, ttl, desc, dt, cat, content_html in all_posts:
+    for slug, ttl, desc, dt, cat, content_html, art_img in all_posts:
         art_schema = {
             "@context": "https://schema.org",
             "@type": "Article",
@@ -1015,6 +1031,7 @@ def build_all():
         </section>
         <section class="section">
           <div class="container" style="max-width:820px;">
+            <figure style="margin:0 0 1.75rem 0;"><img src="../../{art_img}" alt="{ttl}" style="border-radius:12px;width:100%;aspect-ratio:16/9;object-fit:cover;"></figure>
             {content_html}
             {expand_blog_article(slug, ttl, dt)}
             {shared_investor_guide_block('../../')}
@@ -1034,6 +1051,7 @@ def build_all():
                 art_body,
                 breadcrumbs=[("Updates", "/blog/"), (ttl, f"/blog/{slug}/")],
                 extra_schemas=[art_schema],
+                og_image=art_img,
             ),
         )
         urls.append((f"/blog/{slug}/", "0.75", "monthly"))
