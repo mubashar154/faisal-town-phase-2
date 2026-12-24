@@ -4,6 +4,11 @@ from datetime import date
 import sys
 sys.path.insert(0, os.path.dirname(__file__))
 from sector_content_helper import build_rich_sector_body
+from core_content_helper import (
+    expand_home_extra, expand_payment_plan_extra, expand_location_extra,
+    expand_master_plan_extra, expand_noc_extra, expand_about_extra,
+    expand_contact_extra, expand_blog_article, shared_investor_guide_block
+)
 
 ROOT = "/home/antigravity/faisal-town-phase-2"
 DOMAIN = "https://faisaltowns.com"
@@ -108,7 +113,20 @@ def render_faqs(faqs):
     return f"<div class='faq-list'>{items}</div>"
 
 
+def normalize_seo(title, desc):
+    if len(title) > 60:
+        title = title[:57].rsplit(" ", 1)[0].rstrip("|-–:,") + "..."
+        if len(title) > 60:
+            title = title[:60]
+    if len(desc) > 155:
+        desc = desc[:152].rsplit(" ", 1)[0].rstrip(".,;:") + "..."
+    elif len(desc) < 130:
+        pad = " Explore updated 2026–2027 plot rates, location map, and booking details at Faisal Towns."
+        desc = (desc.rstrip(".") + "." + pad)[:154].rsplit(" ", 1)[0] + "."
+    return title, desc
+
 def layout(rel_path, title, description, canonical_slug, body_html, breadcrumbs=None, extra_schemas=None, og_image="assets/images/hero-margalla-boulevard.webp"):
+    title, description = normalize_seo(title, description)
     prefix = "../" * rel_path
     canonical = f"{DOMAIN}{canonical_slug}"
     bc_items = [{"@type": "ListItem", "position": 1, "name": "Home", "item": f"{DOMAIN}/"}]
@@ -465,6 +483,8 @@ def build_all():
       </div>
     </section>
 
+    {expand_home_extra()}
+
     <section class="section">
       <div class="container">
         <div class="section-header">
@@ -480,7 +500,7 @@ def build_all():
         "index.html",
         layout(
             0,
-            "Faisal Town Phase 2 Islamabad | Payment Plan 2026–2027, Location & Master Plan",
+            "Faisal Town Phase 2 | Payment Plan 2026–2027 & Map",
             "Explore Faisal Town Phase 2 Islamabad updated payment plan 2026–2027, interactive installment calculator, Thalian Interchange location map, NOC status, and sector guides.",
             "/",
             home_body,
@@ -522,6 +542,7 @@ def build_all():
           <div class="card" style="padding:0.75rem;"><img src="../assets/images/plans/sector-t.webp" alt="Faisal Town Phase 2 Sector T Payment Plan" loading="lazy"><p style="margin:0.6rem 0 0;font-weight:600;">Sector T</p></div>
           <div class="card" style="padding:0.75rem;"><img src="../assets/images/plans/n-block-payment-plan.webp" alt="Faisal Town Phase 2 N Block Payment Plan" loading="lazy"><p style="margin:0.6rem 0 0;font-weight:600;">N Block</p></div>
         </div>
+        {expand_payment_plan_extra()}
         <h2 style="margin-top:3rem;">Payment Plan FAQs</h2>
         {render_faqs(pp_faqs)}
       </div>
@@ -531,7 +552,7 @@ def build_all():
         "payment-plan/index.html",
         layout(
             1,
-            "Faisal Town Phase 2 Payment Plan 2026–2027 | Latest Plot Rates & Calculator",
+            "Faisal Town Phase 2 Payment Plan 2026–2027 | Rates",
             "Updated Faisal Town Phase 2 payment plan 2026–2027 for Model Block, Sector W, Sector P, K Block, and Commercial plots with interactive calculator and PDF download.",
             "/payment-plan/",
             pp_body,
@@ -542,7 +563,7 @@ def build_all():
     urls.append(("/payment-plan/", "0.95", "weekly"))
 
     # Location Page
-    loc_body = """
+    loc_body = f"""
     <section class="page-hero">
       <div class="container">
         <div class="breadcrumbs"><a href="../index.html">Home</a> / Location Map</div>
@@ -579,12 +600,14 @@ def build_all():
         </div>
       </div>
     </section>
+    {expand_location_extra()}
+    {shared_investor_guide_block('../')}
     """
     write_page(
         "location/index.html",
         layout(
             1,
-            "Faisal Town Phase 2 Location Map | Thalian Interchange, Ring Road & M-2 Access",
+            "Faisal Town Phase 2 Location Map | Thalian & M-2",
             "Explore Faisal Town Phase 2 location map near Thalian Interchange on M-2 Motorway, Rawalpindi Ring Road, Chakri Road, and Islamabad International Airport.",
             "/location/",
             loc_body,
@@ -595,7 +618,7 @@ def build_all():
     urls.append(("/location/", "0.9", "monthly"))
 
     # Master Plan Page
-    mp_body = """
+    mp_body = f"""
     <section class="page-hero">
       <div class="container">
         <div class="breadcrumbs"><a href="../index.html">Home</a> / Master Plan</div>
@@ -623,12 +646,14 @@ def build_all():
         </div>
       </div>
     </section>
+    {expand_master_plan_extra()}
+    {shared_investor_guide_block('../')}
     """
     write_page(
         "master-plan/index.html",
         layout(
             1,
-            "Faisal Town Phase 2 Master Plan | Sectors A–X, Map & PDF Download",
+            "Faisal Town Phase 2 Master Plan | Sectors A–X & PDF",
             "View Faisal Town Phase 2 master plan covering 80,000+ Kanals, Sectors A to X, 365ft boulevard, Education City, Sports City, and downloadable PDF.",
             "/master-plan/",
             mp_body,
@@ -658,6 +683,8 @@ def build_all():
         <div class="callout">
           <strong>Buyer Safety Checklist:</strong> Never pay cash to unverified individuals. Always issue pay orders/cross-cheques in favor of the official company account and verify receipts on the member portal.
         </div>
+        {expand_noc_extra()}
+        {shared_investor_guide_block('../')}
         <h2>NOC &amp; Legal FAQs</h2>
         {render_faqs(noc_faqs)}
       </div>
@@ -667,7 +694,7 @@ def build_all():
         "noc/index.html",
         layout(
             1,
-            "Faisal Town Phase 2 NOC Status 2026 | RDA Approval & Verification Guide",
+            "Faisal Town Phase 2 NOC Status 2026 | RDA Guide",
             "Check Faisal Town Phase 2 NOC status, RDA jurisdiction details, and step-by-step plot file verification checklist for safe real estate investment.",
             "/noc/",
             noc_body,
@@ -678,7 +705,7 @@ def build_all():
     urls.append(("/noc/", "0.85", "monthly"))
 
     # About Page
-    about_body = """
+    about_body = f"""
     <section class="page-hero">
       <div class="container">
         <div class="breadcrumbs"><a href="../index.html">Home</a> / About Developer</div>
@@ -703,12 +730,14 @@ def build_all():
         </div>
       </div>
     </section>
+    {expand_about_extra()}
+    {shared_investor_guide_block('../')}
     """
     write_page(
         "about/index.html",
         layout(
             1,
-            "About Zedem International & Chaudhry Abdul Majeed | Faisal Town Phase 2",
+            "About Zedem International | Faisal Town Phase 2",
             "Learn about Zedem International (Pvt.) Ltd. and Chaudhry Abdul Majeed, the developers of Faisal Town Phase 2, Faisal Hills, and Faisal Town F-18.",
             "/about/",
             about_body,
@@ -718,7 +747,7 @@ def build_all():
     urls.append(("/about/", "0.75", "monthly"))
 
     # Contact Page
-    contact_body = """
+    contact_body = f"""
     <section class="page-hero">
       <div class="container">
         <div class="breadcrumbs"><a href="../index.html">Home</a> / Contact</div>
@@ -758,6 +787,8 @@ def build_all():
         </div>
       </div>
     </section>
+    {expand_contact_extra()}
+    {shared_investor_guide_block('../')}
     """
     write_page(
         "contact/index.html",
@@ -934,12 +965,13 @@ def build_all():
         {blog_cards}
       </div>
     </section>
+    {shared_investor_guide_block('../')}
     """
     write_page(
         "blog/index.html",
         layout(
             1,
-            "Faisal Town Phase 2 Blog | Development Updates & Investment Guides 2026",
+            "Faisal Town Phase 2 Blog | Updates & Guides 2026",
             "Read the latest Faisal Town Phase 2 development updates, society comparisons, NOC news, and buyer guides.",
             "/blog/",
             blog_hub_body,
@@ -969,6 +1001,8 @@ def build_all():
         <section class="section">
           <div class="container" style="max-width:820px;">
             {content_html}
+            {expand_blog_article(slug, ttl, dt)}
+            {shared_investor_guide_block('../../')}
             <div class="callout">
               <strong>Need Latest Rates?</strong> Check the <a href="../../payment-plan/index.html">2026–2027 Payment Plan &amp; Calculator</a> or <a href="../../contact/index.html">Book a Site Visit</a>.
             </div>
@@ -979,7 +1013,7 @@ def build_all():
             f"blog/{slug}/index.html",
             layout(
                 2,
-                f"{ttl} | Faisal Town Phase 2",
+                ttl if len(ttl) <= 60 else ttl[:57].rsplit(" ", 1)[0] + "...",
                 desc,
                 f"/blog/{slug}/",
                 art_body,
