@@ -96,4 +96,26 @@
       window.open("https://wa.me/" + phoneRaw + "?text=" + msg, "_blank", "noopener");
     });
   }
+
+  // Blog Category Filter
+  const filterBtns = document.querySelectorAll("[data-blog-filter]");
+  const blogCards = document.querySelectorAll("[data-blog-cat]");
+  if (filterBtns.length && blogCards.length) {
+    filterBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const cat = btn.getAttribute("data-blog-filter");
+        filterBtns.forEach(function (b) {
+          b.classList.remove("btn-primary");
+          b.classList.add("btn-outline");
+        });
+        btn.classList.remove("btn-outline");
+        btn.classList.add("btn-primary");
+        blogCards.forEach(function (card) {
+          const c = card.getAttribute("data-blog-cat");
+          card.style.display = (cat === "all" || c === cat) ? "" : "none";
+        });
+      });
+    });
+  }
+
 })();

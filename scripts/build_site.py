@@ -4,6 +4,7 @@ from datetime import date
 import sys
 sys.path.insert(0, os.path.dirname(__file__))
 from sector_content_helper import build_rich_sector_body
+from phase3_blog_data import PHASE3_POSTS
 from core_content_helper import (
     expand_home_extra, expand_payment_plan_extra, expand_location_extra,
     expand_master_plan_extra, expand_noc_extra, expand_about_extra,
@@ -945,25 +946,36 @@ def build_all():
         ),
     ]
 
+    starter_tagged = [(s, t, d, dt, "Featured Guides", c) for s, t, d, dt, c in blog_posts]
+    all_posts = starter_tagged + list(PHASE3_POSTS)
+
     blog_cards = "\n".join(
-        f"""<article class="card">
-          <span class="card-tag">{dt}</span>
+        f"""<article class="card" data-blog-cat="{cat}">
+          <span class="card-tag">{cat} • {dt}</span>
           <h3>{ttl}</h3>
           <p>{desc}</p>
           <a href="{slug}/index.html">Read Article →</a>
         </article>"""
-        for slug, ttl, desc, dt, _ in blog_posts
+        for slug, ttl, desc, dt, cat, _ in all_posts
     )
 
     blog_hub_body = f"""
     <section class="page-hero">
       <div class="container">
         <div class="breadcrumbs"><a href="../index.html">Home</a> / Updates &amp; Guides</div>
-        <h1>Faisal Town Phase 2 Updates, Comparisons &amp; Guides</h1>
-        <p>Stay ahead with monthly development reports, society comparisons, and buyer verification guides.</p>
+        <h1>Faisal Town Phase 2 Updates, Comparisons &amp; Guides ({len(all_posts)} Articles)</h1>
+        <p>Explore {len(all_posts)} detailed articles covering society comparisons, motorway routes, plot ROI guides, and monthly development updates.</p>
       </div>
     </section>
     <section class="section">
+      <div class="container" style="margin-bottom:1.75rem;display:flex;gap:0.65rem;flex-wrap:wrap;">
+        <button class="btn btn-primary" type="button" data-blog-filter="all">All ({len(all_posts)})</button>
+        <button class="btn btn-outline" type="button" data-blog-filter="Comparisons">Comparisons (15)</button>
+        <button class="btn btn-outline" type="button" data-blog-filter="Routes & Access">Routes &amp; Access (15)</button>
+        <button class="btn btn-outline" type="button" data-blog-filter="Plot & ROI Guides">Plot &amp; ROI Guides (20)</button>
+        <button class="btn btn-outline" type="button" data-blog-filter="Development Updates">Development Updates (15)</button>
+        <button class="btn btn-outline" type="button" data-blog-filter="Featured Guides">Featured (6)</button>
+      </div>
       <div class="container grid-3">
         {blog_cards}
       </div>
@@ -983,7 +995,7 @@ def build_all():
     )
     urls.append(("/blog/", "0.85", "weekly"))
 
-    for slug, ttl, desc, dt, content_html in blog_posts:
+    for slug, ttl, desc, dt, cat, content_html in all_posts:
         art_schema = {
             "@context": "https://schema.org",
             "@type": "Article",
