@@ -1,6 +1,9 @@
 import json
 import os
 from datetime import date
+import sys
+sys.path.insert(0, os.path.dirname(__file__))
+from sector_content_helper import build_rich_sector_body
 
 ROOT = "/home/antigravity/faisal-town-phase-2"
 DOMAIN = "https://faisaltowns.com"
@@ -806,50 +809,48 @@ def build_all():
         "n-block": "assets/images/plans/n-block-payment-plan.webp",
     }
 
+    default_siblings = [
+        ("sector-o-model-block", "Sector O (Model Block)"),
+        ("sector-w-ring-road-block", "Sector W (Ring Road Block)"),
+        ("sector-p-caladan", "Sector P (The Caladan)"),
+        ("overseas-enclave", "Overseas Enclave"),
+        ("commercial-plots", "Commercial Plots (B+G+6)"),
+    ]
+
+    sector_custom = {
+        "sector-o-model-block": {
+            "location_note": "Positioned at the central heart of Faisal Town Phase 2, Sector O connects directly to the 350ft Main Boulevard, Thalian Interchange, and Chakri Road.",
+            "focus_note": "As the flagship Model Block, Sector O leads on-ground earthwork, road carpeting, and early possession readiness, making it the top choice for both end-users and short-to-medium-term investors.",
+            "amenities_note": "Sector O Model Block features dedicated B+G+6 commercial zones, landscaped parks, sector mosques, and proximity to the Central Business District (CBD).",
+            "invest_note": "Because Sector O is the first block undergoing active ground development, plot demand and resale liquidity here consistently outpace other sectors.",
+            "siblings": [("sector-q-block", "Sector Q (Model Block)"), ("sector-r-block", "Sector R (Model Block)"), ("sector-t", "Sector T"), ("sector-o-commercial", "Sector O Commercial Plots")],
+        },
+        "sector-w-ring-road-block": {
+            "location_note": "Also widely searched as the Ring Road Block, Sector W sits directly adjacent to the Rawalpindi Ring Road corridor and M-2 Motorway.",
+            "focus_note": "Sector W bridges Rawalpindi Ring Road connectivity with affordable 42-month residential installments, attracting commuters from both Rawalpindi and Islamabad.",
+            "amenities_note": "Residents of Sector W benefit from wide sector avenues, underground utilities, green belts, and fast access to commercial hubs along the Ring Road corridor.",
+            "invest_note": "Once Rawalpindi Ring Road becomes fully operational, Sector W is positioned for rapid capital appreciation due to its direct interchange proximity.",
+            "siblings": [("sector-t", "Sector T"), ("sector-x-executive", "Sector X (Executive District)"), ("sector-o-model-block", "Sector O (Model Block)"), ("srinagar-highway-access", "Srinagar Highway & Ring Road Access")],
+        },
+        "sector-p-caladan": {
+            "location_note": "Sector P (The Caladan) enjoys seamless internal connectivity via Faisal Town Phase 2's primary boulevard network near Thalian Interchange.",
+            "focus_note": "Launched with an accessible PKR 25,000 registration option and discounted launch pricing, Sector P (The Caladan) appeals to investors seeking fresh booking inventory.",
+            "amenities_note": "The Caladan Block P is planned with modern urban parks, underground utilities, community centers, and dedicated commercial convenience areas.",
+            "invest_note": "Fresh launch rates and a 15% lump-sum discount give Sector P buyers strong entry-level value before subsequent price revisions.",
+            "siblings": [("sector-o-model-block", "Sector O (Model Block)"), ("sector-w-ring-road-block", "Sector W (Ring Road Block)"), ("n-block", "N Block"), ("k-block", "K Block")],
+        },
+    }
+
     for slug, name, seo_title, intro, rates in sector_pages:
-        s_faqs = [
-            (f"What plot sizes are available in {name}?", f"{name} offers multiple plot categories tailored for residential/commercial buyers with flexible 42-to-48 month installments and a 15% lump-sum discount."),
-            (f"Are development charges included in {name}?", "Yes, development charges are included in the quoted plot prices, while corner, main road, and park-facing charges apply separately."),
-        ]
         plan_img = sector_images.get(slug)
-        plan_img_html = (
-            f'<div class="card" style="margin-top:2rem;padding:0.75rem;"><h3>Official {name} Payment Plan Sheet</h3><img src="../../{plan_img}" alt="Faisal Town Phase 2 {name} Official Payment Plan" loading="lazy"></div>'
-            if plan_img
-            else ""
-        )
-        s_body = f"""
-        <section class="page-hero">
-          <div class="container">
-            <div class="breadcrumbs"><a href="../../index.html">Home</a> / <a href="../../master-plan/index.html">Sectors</a> / {name}</div>
-            <h1>Faisal Town Phase 2 — {name}</h1>
-            <p>{intro}</p>
-          </div>
-        </section>
-        <section class="section">
-          <div class="container">
-            <h2>{name} Payment Plan 2026–2027</h2>
-            {render_table(rates, col1="Category / Size")}
-            {plan_img_html}
-            <div class="grid-2" style="margin-top:2.5rem;">
-              <div class="card">
-                <h3>Key Highlights</h3>
-                <ul>
-                  <li>Direct connectivity to M-2 Motorway &amp; 350ft–365ft Main Boulevard</li>
-                  <li>100% underground electricity, water, and gas infrastructure</li>
-                  <li>15% special discount on lump-sum payment</li>
-                </ul>
-              </div>
-              <div class="card">
-                <h3>Book or Verify a Plot</h3>
-                <p>Speak with our desk for current plot availability, map location, and transfer guidance in {name}.</p>
-                <a class="btn btn-primary" href="../../contact/index.html">Request {name} Availability</a>
-              </div>
-            </div>
-            <h2 style="margin-top:2.5rem;">{name} FAQs</h2>
-            {render_faqs(s_faqs)}
-          </div>
-        </section>
-        """
+        custom = sector_custom.get(slug, {
+            "location_note": f"{name} connects smoothly to the M-2 Motorway, Thalian Interchange, Chakri Road, and the Rawalpindi Ring Road network.",
+            "focus_note": f"{name} is an integral part of the Faisal Town Phase 2 master plan, offering structured residential and investment options backed by Zedem International.",
+            "amenities_note": f"Every street in {name} is planned with underground electricity, water, gas, landscaped parks, and 24/7 gated security.",
+            "invest_note": f"With development charges included and a 15% lump-sum discount available, {name} offers a transparent entry point into Islamabad's fastest-growing M-2 corridor.",
+            "siblings": [s for s in default_siblings if s[0] != slug][:4],
+        })
+        s_body, s_faqs = build_rich_sector_body(slug, name, intro, rates, plan_img, custom)
         write_page(
             f"sectors/{slug}/index.html",
             layout(
