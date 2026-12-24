@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /scripts/
 
-Sitemap: https://yourdomain.com.pk/sitemap.xml
+Sitemap: https://faisaltowns.com/sitemap.xml

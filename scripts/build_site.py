@@ -3,7 +3,7 @@ import os
 from datetime import date
 
 ROOT = "/home/antigravity/faisal-town-phase-2"
-DOMAIN = "https://yourdomain.com.pk"
+DOMAIN = "https://faisaltowns.com"
 TODAY = "2026-12-24"
 
 STANDARD_RATES = [
@@ -128,8 +128,8 @@ def layout(rel_path, title, description, canonical_slug, body_html, breadcrumbs=
             "areaServed": "Islamabad & Rawalpindi",
             "address": {
                 "@type": "PostalAddress",
-                "streetAddress": "Thalian Interchange, M-2 Motorway",
-                "addressLocality": "Islamabad",
+                "streetAddress": "Faisal Tower, Faisal Town Phase 1, Fateh Jhang Road",
+                "addressLocality": "Rawalpindi",
                 "addressCountry": "PK",
             },
         },
@@ -175,7 +175,7 @@ def layout(rel_path, title, description, canonical_slug, body_html, breadcrumbs=
   <div class="topbar">
     <div class="container topbar-inner">
       <span>Faisal Town Phase 2 Islamabad — Thalian Interchange, M-2 Motorway</span>
-      <span>Booking &amp; Site Visit: <a href="tel:+923000000000" data-phone-link>+92 300 0000000</a></span>
+      <span>Booking &amp; Site Visit: <a href="tel:+923171548205" data-phone-link>+92 317 1548205</a></span>
     </div>
   </div>
 
@@ -222,8 +222,8 @@ def layout(rel_path, title, description, canonical_slug, body_html, breadcrumbs=
         <div>
           <h4>Faisal Town Phase 2</h4>
           <p>Independent real estate information &amp; booking guide for Faisal Town Phase 2 Islamabad — developed by Zedem International (Pvt.) Ltd. near Thalian Interchange, M-2 Motorway.</p>
-          <p><strong>Email:</strong> <a href="mailto:info@yourdomain.com.pk" data-email-link>info@yourdomain.com.pk</a><br>
-          <strong>Phone:</strong> <a href="tel:+923000000000" data-phone-link>+92 300 0000000</a></p>
+          <p><strong>Email:</strong> <a href="mailto:info@faisaltowns.com" data-email-link>info@faisaltowns.com</a><br>
+          <strong>Phone:</strong> <a href="tel:+923171548205" data-phone-link>+92 317 1548205</a></p>
         </div>
         <div>
           <h4>Quick Links</h4>
@@ -263,7 +263,7 @@ def layout(rel_path, title, description, canonical_slug, body_html, breadcrumbs=
     </div>
   </footer>
 
-  <a class="wa-float" href="https://wa.me/923000000000" data-wa-link target="_blank" rel="noopener">WhatsApp Desk</a>
+  <a class="wa-float" href="https://wa.me/923171548205" data-wa-link target="_blank" rel="noopener">WhatsApp Desk</a>
   <script src="{prefix}assets/js/site-config.js" defer></script>
   <script src="{prefix}assets/js/main.js" defer></script>
 </body>
@@ -747,11 +747,11 @@ def build_all():
         </div>
         <div class="card">
           <h2>Direct Marketing Desk</h2>
-          <p><strong>Phone / WhatsApp:</strong> <a href="tel:+923000000000" data-phone-link>+92 300 0000000</a></p>
-          <p><strong>Email:</strong> <a href="mailto:info@yourdomain.com.pk" data-email-link>info@yourdomain.com.pk</a></p>
-          <p><strong>Site Location:</strong> Thalian Interchange, M-2 Motorway, Islamabad</p>
+          <p><strong>Phone / WhatsApp:</strong> <a href="tel:+923171548205" data-phone-link>+92 317 1548205</a></p>
+          <p><strong>Email:</strong> <a href="mailto:info@faisaltowns.com" data-email-link>info@faisaltowns.com</a></p>
+          <p><strong>Office Address:</strong> Faisal Tower, Faisal Town Phase 1, Fateh Jhang Road, Rawalpindi</p>
           <p><strong>Office Hours:</strong> Monday – Saturday, 9:30 AM – 6:00 PM</p>
-          <a class="btn btn-gold" href="https://wa.me/923000000000" data-wa-link target="_blank" rel="noopener">Chat on WhatsApp Now</a>
+          <a class="btn btn-gold" href="https://wa.me/923171548205" data-wa-link target="_blank" rel="noopener">Chat on WhatsApp Now</a>
         </div>
       </div>
     </section>
@@ -780,6 +780,22 @@ def build_all():
         ("k-block", "K Block", "Faisal Town Phase 2 K Block | 42-Month Installment Plan 2026", "K Block offers residential plots from 5.56 Marla to 2 Kanal starting at PKR 3,995,000 (PKR 3,380,000 on 15% lump sum).", STANDARD_RATES),
         ("overseas-enclave", "Overseas Enclave", "Faisal Town Phase 2 Overseas Enclave | Overseas Block 2026", "Designed exclusively for overseas Pakistanis, Overseas Enclave features gated security, international-standard infrastructure, schools, and healthcare.", STANDARD_RATES),
         ("commercial-plots", "Commercial Plots (B+G+6)", "Faisal Town Phase 2 Commercial Plots | Gateway & 350ft Boulevard", "High-ROI commercial plots approved for B+G+6 (Basement + Ground + 6 Floors) in Sector O, Gateway Commercial, and the 350ft Main Boulevard.", COMMERCIAL_RATES),
+        ("sector-q-block", "Sector Q (Model Block)", "Faisal Town Phase 2 Sector Q | Payment Plan & Location 2026", "Sector Q is an integral part of the Model Block alongside Sectors O, R, and T, offering prime residential plots with 42 monthly installments.", STANDARD_RATES),
+        ("sector-r-block", "Sector R (Model Block)", "Faisal Town Phase 2 Sector R | Rates & Master Plan 2026", "Sector R sits inside the Model Block of Faisal Town Phase 2 with direct access to wide boulevards, parks, and central commercial zones.", STANDARD_RATES),
+        ("sector-i", "Sector I", "Faisal Town Phase 2 Sector I | Location & Plot Sizes 2026", "Sector I offers peaceful residential living with planned green belts, mosques, and seamless connectivity to the main avenue network.", STANDARD_RATES),
+        ("sector-j", "Sector J", "Faisal Town Phase 2 Sector J | Payment Plan & Features 2026", "Sector J provides well-demarcated residential plots from 5.56 Marla to 2 Kanal designed for modern family living.", STANDARD_RATES),
+        ("education-city", "Education City", "Faisal Town Phase 2 Education City | Schools, Colleges & Campus", "Dedicated Education City zone featuring international-standard schools, colleges, and a planned medical campus within Faisal Town Phase 2.", STANDARD_RATES),
+        ("sports-city", "Sports City", "Faisal Town Phase 2 Sports City | Cricket Stadium & Complex", "Sports City spans a dedicated recreational zone with cricket stadium, football ground, tennis courts, swimming pool, and fitness club.", STANDARD_RATES),
+        ("faisal-jewel", "Faisal Jewel", "Faisal Jewel Islamabad | Luxury Apartments & Commercial Suites", "Faisal Jewel is a flagship vertical mixed-use project by Zedem International offering commercial shops and luxury residential apartments.", COMMERCIAL_RATES),
+        ("faisal-heights", "Faisal Heights", "Faisal Heights Islamabad | Loft Apartments & Payment Plan 2026", "Faisal Heights features modern loft apartments and residential suites with rapid grey-structure progress in 2026.", COMMERCIAL_RATES),
+        ("sector-o-commercial", "Sector O Commercial Plots", "Faisal Town Phase 2 Sector O Commercial | B+G+6 Rates 2026", "Sector O Model Block commercial plots priced at PKR 161,000 per Sq.Yd (Corner PKR 177,000/Sq.Yd) with B+G+6 approval.", COMMERCIAL_RATES),
+        ("faisal-town-phase-1", "Faisal Town Phase 1 (F-18)", "Faisal Town Phase 1 F-18 Islamabad | Delivered Project Overview", "Faisal Town Phase 1 (F-18) is Zedem International's flagship delivered and populated housing society near Tarnol Interchange on M-1 Motorway.", STANDARD_RATES),
+        ("phase-1-block-b1", "Faisal Town Phase 1 Block B-1", "Faisal Town Phase 1 Block B-1 | Location & Plots", "Block B-1 in Faisal Town Phase 1 offers ready-for-construction residential plots with complete utilities and immediate possession.", STANDARD_RATES),
+        ("multi-gardens-phase-2", "Multi Gardens Phase 2", "Multi Gardens Phase 2 Islamabad | Nearby Society Comparison", "Overview of Multi Gardens Phase 2 near Chakri & Thalian Interchange and how it compares with Faisal Town Phase 2.", STANDARD_RATES),
+        ("balloting-possession", "Balloting & Possession Schedule", "Faisal Town Phase 2 Balloting & Possession Updates 2026", "Track sector-wise balloting announcements, plot number allotment, and possession timelines in Faisal Town Phase 2.", STANDARD_RATES),
+        ("transfer-process", "Plot Transfer & Verification", "Faisal Town Phase 2 Transfer Process & Fee Guide 2026", "Complete guide to biometric file transfer, NDC requirements, and verification at Faisal Tower, Faisal Town Phase 1.", STANDARD_RATES),
+        ("srinagar-highway-access", "Srinagar Highway & Ring Road Access", "Faisal Town Phase 2 Srinagar Highway & Ring Road Link 2026", "How the Srinagar Highway extension and Rawalpindi Ring Road connect Faisal Town Phase 2 directly to central Islamabad.", STANDARD_RATES),
+
     ]
 
     sector_images = {
