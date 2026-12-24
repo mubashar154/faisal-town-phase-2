@@ -188,6 +188,10 @@ def layout(rel_path, title, description, canonical_slug, body_html, breadcrumbs=
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="{prefix}favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="{prefix}assets/images/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="{prefix}assets/images/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="{prefix}assets/images/apple-touch-icon.png">
   <link rel="stylesheet" href="{prefix}assets/css/styles.css">
   {schema_tags}
 </head>
@@ -202,9 +206,8 @@ def layout(rel_path, title, description, canonical_slug, body_html, breadcrumbs=
 
   <header class="site-header">
     <div class="container nav-inner">
-      <a class="brand" href="{prefix}index.html">
-        <span class="brand-mark">FT2</span>
-        <span>Faisal Town Phase 2</span>
+      <a class="brand" href="{prefix}index.html" aria-label="Faisal Town Phase 2 Home">
+        <img src="{prefix}assets/images/logo.webp" alt="Faisal Town Group Logo" width="160" height="48" style="height:44px;width:auto;">
       </a>
       <button id="mobile-nav-toggle" class="mobile-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle Menu">☰</button>
       <ul id="primary-nav" class="nav-links">
