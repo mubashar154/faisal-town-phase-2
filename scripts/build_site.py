@@ -214,25 +214,25 @@ def layout(rel_path, title, description, canonical_slug, body_html, breadcrumbs=
       <ul id="primary-nav" class="nav-links">
         <li><a href="/">Home</a></li>
         <li class="nav-dropdown">
-          <a href="//master-plan/">Sectors ▾</a>
+          <a href="/master-plan/">Sectors ▾</a>
           <ul class="nav-dropdown-menu">
-            <li><a href="//sectors/sector-o-model-block/">Sector O (Model Block)</a></li>
-            <li><a href="//sectors/sector-w-ring-road-block/">Sector W (Ring Road Block)</a></li>
-            <li><a href="//sectors/sector-t/">Sector T</a></li>
-            <li><a href="//sectors/sector-p-caladan/">Sector P (The Caladan)</a></li>
-            <li><a href="//sectors/sector-x-executive/">Sector X (Executive District)</a></li>
-            <li><a href="//sectors/n-block/">N Block</a></li>
-            <li><a href="//sectors/k-block/">K Block</a></li>
-            <li><a href="//sectors/overseas-enclave/">Overseas Enclave</a></li>
-            <li><a href="//sectors/commercial-plots/">Commercial Plots (B+G+6)</a></li>
+            <li><a href="/sectors/sector-o-model-block/">Sector O (Model Block)</a></li>
+            <li><a href="/sectors/sector-w-ring-road-block/">Sector W (Ring Road Block)</a></li>
+            <li><a href="/sectors/sector-t/">Sector T</a></li>
+            <li><a href="/sectors/sector-p-caladan/">Sector P (The Caladan)</a></li>
+            <li><a href="/sectors/sector-x-executive/">Sector X (Executive District)</a></li>
+            <li><a href="/sectors/n-block/">N Block</a></li>
+            <li><a href="/sectors/k-block/">K Block</a></li>
+            <li><a href="/sectors/overseas-enclave/">Overseas Enclave</a></li>
+            <li><a href="/sectors/commercial-plots/">Commercial Plots (B+G+6)</a></li>
           </ul>
         </li>
-        <li><a href="//payment-plan/">Payment Plan</a></li>
-        <li><a href="//location/">Location Map</a></li>
-        <li><a href="//master-plan/">Master Plan</a></li>
-        <li><a href="//noc/">NOC Status</a></li>
-        <li><a href="//blog/">Updates</a></li>
-        <li><a class="nav-cta" href="//contact/">Book Site Visit</a></li>
+        <li><a href="/payment-plan/">Payment Plan</a></li>
+        <li><a href="/location/">Location Map</a></li>
+        <li><a href="/master-plan/">Master Plan</a></li>
+        <li><a href="/noc/">NOC Status</a></li>
+        <li><a href="/blog/">Updates</a></li>
+        <li><a class="nav-cta" href="/contact/">Book Site Visit</a></li>
       </ul>
     </div>
   </header>
@@ -253,21 +253,21 @@ def layout(rel_path, title, description, canonical_slug, body_html, breadcrumbs=
         <div>
           <h4>Quick Links</h4>
           <ul>
-            <li><a href="//payment-plan/">Payment Plan 2026–2027</a></li>
-            <li><a href="//location/">Location &amp; Connectivity</a></li>
-            <li><a href="//master-plan/">Master Plan &amp; Map</a></li>
-            <li><a href="//noc/">NOC &amp; Legal Status</a></li>
-            <li><a href="//about/">About Zedem International</a></li>
+            <li><a href="/payment-plan/">Payment Plan 2026–2027</a></li>
+            <li><a href="/location/">Location &amp; Connectivity</a></li>
+            <li><a href="/master-plan/">Master Plan &amp; Map</a></li>
+            <li><a href="/noc/">NOC &amp; Legal Status</a></li>
+            <li><a href="/about/">About Zedem International</a></li>
           </ul>
         </div>
         <div>
           <h4>Popular Sectors</h4>
           <ul>
-            <li><a href="//sectors/sector-o-model-block/">Sector O (Model Block)</a></li>
-            <li><a href="//sectors/sector-w-ring-road-block/">Sector W (Ring Road)</a></li>
-            <li><a href="//sectors/sector-p-caladan/">Sector P (The Caladan)</a></li>
-            <li><a href="//sectors/overseas-enclave/">Overseas Enclave</a></li>
-            <li><a href="//sectors/commercial-plots/">Commercial Plots</a></li>
+            <li><a href="/sectors/sector-o-model-block/">Sector O (Model Block)</a></li>
+            <li><a href="/sectors/sector-w-ring-road-block/">Sector W (Ring Road)</a></li>
+            <li><a href="/sectors/sector-p-caladan/">Sector P (The Caladan)</a></li>
+            <li><a href="/sectors/overseas-enclave/">Overseas Enclave</a></li>
+            <li><a href="/sectors/commercial-plots/">Commercial Plots</a></li>
           </ul>
         </div>
         <div>
@@ -275,9 +275,9 @@ def layout(rel_path, title, description, canonical_slug, body_html, breadcrumbs=
           <ul>
             <li><a href="/assets/pdfs/faisal-town-phase-2-payment-plan-2026-2027.pdf" download>Payment Plan PDF</a></li>
             <li><a href="/assets/pdfs/faisal-town-phase-2-master-plan-overview.pdf" download>Master Plan PDF</a></li>
-            <li><a href="//blog/how-to-verify-faisal-town-phase-2-plot-file/">File Verification Guide</a></li>
-            <li><a href="//blog/development-update-december-2026/">Dec 2026 Development Update</a></li>
-            <li><a href="//contact/">Contact Desk</a></li>
+            <li><a href="/blog/how-to-verify-faisal-town-phase-2-plot-file/">File Verification Guide</a></li>
+            <li><a href="/blog/development-update-december-2026/">Dec 2026 Development Update</a></li>
+            <li><a href="/contact/">Contact Desk</a></li>
           </ul>
         </div>
       </div>
