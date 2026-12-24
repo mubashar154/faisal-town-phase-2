@@ -413,7 +413,7 @@ def build_all():
           </ul>
           <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
             <a class="btn btn-primary" href="master-plan/index.html">View Full Master Plan</a>
-            <a class="btn btn-outline" href="assets/pdfs/faisal-town-phase-2-master-plan-overview.pdf" download>Download Master Plan PDF</a>
+            <a class="btn btn-outline" href="assets/pdfs/faisal-town-2-official-master-plan.pdf" download>Download Official Master Plan PDF (11 MB)</a>
           </div>
         </div>
       </div>
@@ -511,6 +511,14 @@ def build_all():
         {render_table(SECTOR_P_RATES)}
         <h2 style="margin-top:3rem;">3. Commercial Plots (B+G+6 Approved)</h2>
         {render_table(COMMERCIAL_RATES, col1="Commercial Category")}
+        <h2 style="margin-top:3rem;">Official Sector Payment Plan Sheets</h2>
+        <div class="grid-3">
+          <div class="card" style="padding:0.75rem;"><img src="../assets/images/plans/sector-o-model-block.webp" alt="Faisal Town Phase 2 Sector O Model Block Official Payment Plan" loading="lazy"><p style="margin:0.6rem 0 0;font-weight:600;">Sector O (Model Block)</p></div>
+          <div class="card" style="padding:0.75rem;"><img src="../assets/images/plans/sector-w.webp" alt="Faisal Town Phase 2 Sector W Ring Road Block Payment Plan" loading="lazy"><p style="margin:0.6rem 0 0;font-weight:600;">Sector W (Ring Road Block)</p></div>
+          <div class="card" style="padding:0.75rem;"><img src="../assets/images/plans/sector-p.webp" alt="Faisal Town Phase 2 Sector P The Caladan Payment Plan" loading="lazy"><p style="margin:0.6rem 0 0;font-weight:600;">Sector P (The Caladan)</p></div>
+          <div class="card" style="padding:0.75rem;"><img src="../assets/images/plans/sector-t.webp" alt="Faisal Town Phase 2 Sector T Payment Plan" loading="lazy"><p style="margin:0.6rem 0 0;font-weight:600;">Sector T</p></div>
+          <div class="card" style="padding:0.75rem;"><img src="../assets/images/plans/n-block-payment-plan.webp" alt="Faisal Town Phase 2 N Block Payment Plan" loading="lazy"><p style="margin:0.6rem 0 0;font-weight:600;">N Block</p></div>
+        </div>
         <h2 style="margin-top:3rem;">Payment Plan FAQs</h2>
         {render_faqs(pp_faqs)}
       </div>
@@ -605,7 +613,10 @@ def build_all():
             <li><strong>Utilities:</strong> 100% underground electricity, water supply, and sewerage.</li>
             <li><strong>Green Coverage:</strong> Dedicated parks, jogging tracks, and green belts in every sector.</li>
           </ul>
-          <a class="btn btn-primary" href="../assets/pdfs/faisal-town-phase-2-master-plan-overview.pdf" download>Download Master Plan PDF</a>
+          <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+            <a class="btn btn-primary" href="../assets/pdfs/faisal-town-2-official-master-plan.pdf" download>Download Official Master Plan PDF (11 MB)</a>
+            <a class="btn btn-outline" href="../assets/pdfs/faisal-town-phase-2-master-plan-overview.pdf" download>Quick Overview PDF</a>
+          </div>
         </div>
       </div>
     </section>
@@ -771,11 +782,25 @@ def build_all():
         ("commercial-plots", "Commercial Plots (B+G+6)", "Faisal Town Phase 2 Commercial Plots | Gateway & 350ft Boulevard", "High-ROI commercial plots approved for B+G+6 (Basement + Ground + 6 Floors) in Sector O, Gateway Commercial, and the 350ft Main Boulevard.", COMMERCIAL_RATES),
     ]
 
+    sector_images = {
+        "sector-o-model-block": "assets/images/plans/sector-o-model-block.webp",
+        "sector-w-ring-road-block": "assets/images/plans/sector-w.webp",
+        "sector-t": "assets/images/plans/sector-t.webp",
+        "sector-p-caladan": "assets/images/plans/sector-p.webp",
+        "n-block": "assets/images/plans/n-block-payment-plan.webp",
+    }
+
     for slug, name, seo_title, intro, rates in sector_pages:
         s_faqs = [
             (f"What plot sizes are available in {name}?", f"{name} offers multiple plot categories tailored for residential/commercial buyers with flexible 42-to-48 month installments and a 15% lump-sum discount."),
             (f"Are development charges included in {name}?", "Yes, development charges are included in the quoted plot prices, while corner, main road, and park-facing charges apply separately."),
         ]
+        plan_img = sector_images.get(slug)
+        plan_img_html = (
+            f'<div class="card" style="margin-top:2rem;padding:0.75rem;"><h3>Official {name} Payment Plan Sheet</h3><img src="../../{plan_img}" alt="Faisal Town Phase 2 {name} Official Payment Plan" loading="lazy"></div>'
+            if plan_img
+            else ""
+        )
         s_body = f"""
         <section class="page-hero">
           <div class="container">
@@ -788,6 +813,7 @@ def build_all():
           <div class="container">
             <h2>{name} Payment Plan 2026–2027</h2>
             {render_table(rates, col1="Category / Size")}
+            {plan_img_html}
             <div class="grid-2" style="margin-top:2.5rem;">
               <div class="card">
                 <h3>Key Highlights</h3>
