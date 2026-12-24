@@ -1,3 +1,10 @@
+# Clean URLs: 301 redirect /index.html and /*/index.html to clean trailing-slash URLs
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.html[\s?] [NC]
+  RewriteRule ^(.*)/?index\.html$ /$1 [R=301,L]
+</IfModule>
+
 # Performance & SEO Optimization for cPanel / LiteSpeed
 <IfModule mod_deflate.c>
   AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css application/javascript application/json image/svg+xml

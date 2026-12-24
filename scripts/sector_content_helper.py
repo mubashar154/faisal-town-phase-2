@@ -7,7 +7,7 @@ def build_rich_sector_body(slug, name, intro, rates, plan_img, custom):
     siblings = custom["siblings"]
 
     plan_img_html = (
-        f'<div class="card" style="margin-top:2rem;padding:0.75rem;"><h3>Official {name} Payment Plan Sheet</h3><img src="../../{plan_img}" alt="Faisal Town Phase 2 {name} Official Payment Plan" loading="lazy"></div>'
+        f'<div class="card" style="margin-top:2rem;padding:0.75rem;"><h3>Official {name} Payment Plan Sheet</h3><img src="/{plan_img}" alt="Faisal Town Phase 2 {name} Official Payment Plan" loading="lazy"></div>'
         if plan_img
         else ""
     )
@@ -15,7 +15,7 @@ def build_rich_sector_body(slug, name, intro, rates, plan_img, custom):
     from build_site import render_table, render_faqs
 
     sib_links = "".join(
-        f'<li><a href="../{s_slug}/index.html"><strong>{s_name}</strong> — Rates, Location &amp; Master Plan</a></li>'
+        f'<li><a href="/sectors/{s_slug}/"><strong>{s_name}</strong> — Rates, Location &amp; Master Plan</a></li>'
         for s_slug, s_name in siblings
     )
 
@@ -31,7 +31,7 @@ def build_rich_sector_body(slug, name, intro, rates, plan_img, custom):
     body = f"""
     <section class="page-hero">
       <div class="container">
-        <div class="breadcrumbs"><a href="../../index.html">Home</a> / <a href="../../master-plan/index.html">Sectors</a> / {name}</div>
+        <div class="breadcrumbs"><a href="/">Home</a> / <a href="/master-plan/">Sectors</a> / {name}</div>
         <h1>Faisal Town Phase 2 {name} — Location, Map &amp; Payment Plan 2026–2027</h1>
         <p>{intro}</p>
       </div>
@@ -59,15 +59,15 @@ def build_rich_sector_body(slug, name, intro, rates, plan_img, custom):
         <article>
           <h2 id="overview">1. Faisal Town Phase 2 {name} Overview</h2>
           <p><strong>Faisal Town Phase 2 {name}</strong> is one of the most actively searched zones in the twin cities real estate market. {intro} {focus_note} Whether you are a family planning to build a modern home away from city congestion or a long-term investor targeting capital appreciation along the M-2 Motorway corridor, {name} combines strategic accessibility with transparent installment pricing.</p>
-          <p>Unlike unorganized housing schemes that leave buyers uncertain about utilities and road widths, Faisal Town Phase 2 is master-planned across 80,000+ Kanals (with an expansion vision of 200,000 Kanals). Every sector—including {name}—is engineered with wide carpeted boulevards, underground electricity, dedicated parks, mosques, and commercial markaz zones. For a complete overview of all blocks, visit our <a href="../../master-plan/index.html">Faisal Town Phase 2 Master Plan</a> guide or compare rates on the <a href="../../payment-plan/index.html">2026–2027 Payment Plan &amp; Calculator</a>.</p>
+          <p>Unlike unorganized housing schemes that leave buyers uncertain about utilities and road widths, Faisal Town Phase 2 is master-planned across 80,000+ Kanals (with an expansion vision of 200,000 Kanals). Every sector—including {name}—is engineered with wide carpeted boulevards, underground electricity, dedicated parks, mosques, and commercial markaz zones. For a complete overview of all blocks, visit our <a href="/master-plan/">Faisal Town Phase 2 Master Plan</a> guide or compare rates on the <a href="/payment-plan/">2026–2027 Payment Plan &amp; Calculator</a>.</p>
 
           <h2 id="developer">2. About the Developers — Zedem International (Pvt.) Ltd.</h2>
           <p>Confidence in any real estate project begins with the credibility of its developer. Faisal Town Phase 2 is owned and developed by <strong>Zedem International (Pvt.) Ltd.</strong>, led by <strong>Chaudhry Abdul Majeed</strong>. With decades of proven delivery in Islamabad and Rawalpindi, the group has established a strong reputation for timely balloting, transparent file management, and rapid on-ground infrastructure execution.</p>
-          <p>Before committing to {name}, buyers can physically inspect the developer's previously delivered projects, including <a href="../faisal-town-phase-1/index.html">Faisal Town Phase 1 (F-18)</a>, Faisal Hills (Taxila), Faisal Margalla City, and Faisal Residencia. Speaking with existing residents and reviewing road quality in those communities provides concrete proof of Zedem International's standards. Read more on our <a href="../../about/index.html">About Zedem International</a> page.</p>
+          <p>Before committing to {name}, buyers can physically inspect the developer's previously delivered projects, including <a href="/faisal-town-phase-1/">Faisal Town Phase 1 (F-18)</a>, Faisal Hills (Taxila), Faisal Margalla City, and Faisal Residencia. Speaking with existing residents and reviewing road quality in those communities provides concrete proof of Zedem International's standards. Read more on our <a href="/about/">About Zedem International</a> page.</p>
 
           <h2 id="noc">3. Faisal Town Phase 2 {name} NOC &amp; Legal Status</h2>
           <p>Legal clarity is a top priority for both local homebuyers and overseas Pakistani investors. Faisal Town Phase 2 falls under the regulatory jurisdiction of the <strong>Rawalpindi Development Authority (RDA)</strong>. Zedem International has consistently followed formal approval procedures across all its earlier housing societies, which gives investors strong confidence in the project's regulatory trajectory.</p>
-          <p>Before purchasing a new booking or resale file in {name}, always verify the registration number, payment ledger, and original allotment documents at the head office or through the official member portal. We have compiled a step-by-step <a href="../../noc/index.html">NOC &amp; Legal Verification Guide</a> and a <a href="../../blog/how-to-verify-faisal-town-phase-2-plot-file/index.html">Plot File Verification Checklist</a> to keep your investment 100% secure.</p>
+          <p>Before purchasing a new booking or resale file in {name}, always verify the registration number, payment ledger, and original allotment documents at the head office or through the official member portal. We have compiled a step-by-step <a href="/noc/">NOC &amp; Legal Verification Guide</a> and a <a href="/blog/how-to-verify-faisal-town-phase-2-plot-file/">Plot File Verification Checklist</a> to keep your investment 100% secure.</p>
 
           <h2 id="location">4. {name} Location, Access Routes &amp; Nearby Landmarks</h2>
           <p>Location is the primary driver of long-term property appreciation in Islamabad and Rawalpindi. {loc_note} With direct connectivity to the <strong>Lahore–Islamabad M-2 Motorway</strong> via Thalian Interchange, Chakri Road, and the <strong>Rawalpindi Ring Road</strong>, residents of {name} enjoy smooth, signal-free commutes to major business districts and the New Islamabad International Airport.</p>
@@ -83,11 +83,11 @@ def build_rich_sector_body(slug, name, intro, rates, plan_img, custom):
               </tbody>
             </table>
           </div>
-          <p>Explore our detailed <a href="../../location/index.html">Faisal Town Phase 2 Location Map</a> and read our analysis on <a href="../../blog/rawalpindi-ring-road-impact-on-faisal-town-2/index.html">how Rawalpindi Ring Road boosts property values</a> and <a href="../srinagar-highway-access/index.html">Srinagar Highway connectivity</a>.</p>
+          <p>Explore our detailed <a href="/location/">Faisal Town Phase 2 Location Map</a> and read our analysis on <a href="/blog/rawalpindi-ring-road-impact-on-faisal-town-2/">how Rawalpindi Ring Road boosts property values</a> and <a href="/srinagar-highway-access/">Srinagar Highway connectivity</a>.</p>
 
           <h2 id="master-plan">5. Master Plan &amp; Sector Layout</h2>
           <p>The layout of {name} follows modern urban planning principles designed to prevent traffic bottlenecks and maximize green open spaces. The society features a <strong>350ft to 365ft wide Main Boulevard</strong>, 120ft–180ft sector avenues, and minimum 40ft carpeted internal streets. All utility lines—including electricity, water supply, gas, and fiber-optic internet—are planned underground to preserve clean streetscapes.</p>
-          <p>Each sector incorporates dedicated green belts, family parks, sector mosques, and local commercial markaz areas within walking distance. You can download the complete <a href="../../assets/pdfs/faisal-town-2-official-master-plan.pdf" download>Official Master Plan PDF (11 MB)</a> directly from our portal.</p>
+          <p>Each sector incorporates dedicated green belts, family parks, sector mosques, and local commercial markaz areas within walking distance. You can download the complete <a href="/assets/pdfs/faisal-town-2-official-master-plan.pdf" download>Official Master Plan PDF (11 MB)</a> directly from our portal.</p>
 
           <h2 id="plot-sizes">6. Plot Sizes &amp; Dimensions Available in {name}</h2>
           <p>{name} accommodates diverse family requirements and investment budgets with standardized plot dimensions:</p>
@@ -104,28 +104,28 @@ def build_rich_sector_body(slug, name, intro, rates, plan_img, custom):
           {render_table(rates, col1="Category / Size")}
           {plan_img_html}
           <div class="callout">
-            <strong>Prime Location Charges:</strong> Corner (+10%), Main Road (+10%), Park Facing (+5%), and Corner + Main Road (+15%) apply as per society policy. Use our <a href="../../payment-plan/index.html#payment-calculator">Interactive Payment Calculator</a> to compute exact totals and lump-sum savings, or <a href="../../assets/pdfs/faisal-town-phase-2-payment-plan-2026-2027.pdf" download>Download the 2026–2027 Payment Plan PDF</a>.
+            <strong>Prime Location Charges:</strong> Corner (+10%), Main Road (+10%), Park Facing (+5%), and Corner + Main Road (+15%) apply as per society policy. Use our <a href="/payment-plan/#payment-calculator">Interactive Payment Calculator</a> to compute exact totals and lump-sum savings, or <a href="/assets/pdfs/faisal-town-phase-2-payment-plan-2026-2027.pdf" download>Download the 2026–2027 Payment Plan PDF</a>.
           </div>
 
           <h2 id="amenities">8. Features &amp; Lifestyle Amenities</h2>
           <p>{amenities_note} Key community facilities accessible to residents of {name} include:</p>
           <ul>
             <li><strong>24/7 Gated Security:</strong> Perimeter boundary wall, RFID access gates, CCTV surveillance, and trained security patrols.</li>
-            <li><strong>Education &amp; Healthcare:</strong> Direct access to <a href="../education-city/index.html">Education City</a> campuses, schools, and modern medical clinics.</li>
-            <li><strong>Sports &amp; Recreation:</strong> Access to <a href="../sports-city/index.html">Sports City</a> featuring a cricket stadium, football ground, tennis courts, and fitness clubs.</li>
-            <li><strong>Commercial &amp; Retail Hubs:</strong> Nearby <a href="../commercial-plots/index.html">Commercial Plots (B+G+6)</a>, shopping malls, banks, and international food chains.</li>
+            <li><strong>Education &amp; Healthcare:</strong> Direct access to <a href="/education-city/">Education City</a> campuses, schools, and modern medical clinics.</li>
+            <li><strong>Sports &amp; Recreation:</strong> Access to <a href="/sports-city/">Sports City</a> featuring a cricket stadium, football ground, tennis courts, and fitness clubs.</li>
+            <li><strong>Commercial &amp; Retail Hubs:</strong> Nearby <a href="/commercial-plots/">Commercial Plots (B+G+6)</a>, shopping malls, banks, and international food chains.</li>
           </ul>
 
           <h2 id="why-invest">9. Why Invest in {name} &amp; How to Book</h2>
-          <p>{invest_note} Compared to mature neighboring societies like <a href="../../blog/faisal-town-phase-2-vs-top-city-1/index.html">Top City-1</a> or higher-priced options like <a href="../../blog/faisal-town-phase-2-vs-capital-smart-city/index.html">Capital Smart City</a>, Faisal Town Phase 2 offers a lower entry threshold with substantial upside as Rawalpindi Ring Road and on-ground development progress.</p>
+          <p>{invest_note} Compared to mature neighboring societies like <a href="/blog/faisal-town-phase-2-vs-top-city-1/">Top City-1</a> or higher-priced options like <a href="/blog/faisal-town-phase-2-vs-capital-smart-city/">Capital Smart City</a>, Faisal Town Phase 2 offers a lower entry threshold with substantial upside as Rawalpindi Ring Road and on-ground development progress.</p>
           <h3>Required Documents for Booking</h3>
           <ol>
-            <li>2 copies of Applicant's CNIC / NICOP (for overseas Pakistanis—see our <a href="../../blog/overseas-pakistani-booking-guide/index.html">Overseas Booking Guide</a>)</li>
+            <li>2 copies of Applicant's CNIC / NICOP (for overseas Pakistanis—see our <a href="/blog/overseas-pakistani-booking-guide/">Overseas Booking Guide</a>)</li>
             <li>2 copies of Next-of-Kin / Nominee CNIC</li>
             <li>2 passport-size photographs</li>
             <li>Pay Order / Cross-Cheque in favor of the official company account</li>
           </ol>
-          <p>For biometric file transfer details, read our <a href="../transfer-process/index.html">Plot Transfer &amp; Verification Guide</a> or <a href="../../contact/index.html">Book a Guided Site Visit</a> with our Rawalpindi desk at Faisal Tower, Faisal Town Phase 1.</p>
+          <p>For biometric file transfer details, read our <a href="/transfer-process/">Plot Transfer &amp; Verification Guide</a> or <a href="/contact/">Book a Guided Site Visit</a> with our Rawalpindi desk at Faisal Tower, Faisal Town Phase 1.</p>
 
           <h2 id="related-sectors">10. Explore Related Sectors &amp; Updates</h2>
           <div class="grid-2" style="margin:1.25rem 0;">
@@ -138,10 +138,10 @@ def build_rich_sector_body(slug, name, intro, rates, plan_img, custom):
             <div class="card">
               <h3>Latest Guides &amp; News</h3>
               <ul>
-                <li><a href="../../blog/development-update-december-2026/index.html">December 2026 Development Update</a></li>
-                <li><a href="../../blog/faisal-town-phase-2-vs-capital-smart-city/index.html">Faisal Town Phase 2 vs Capital Smart City</a></li>
-                <li><a href="../../blog/how-to-verify-faisal-town-phase-2-plot-file/index.html">How to Verify Your Plot File</a></li>
-                <li><a href="../balloting-possession/index.html">Balloting &amp; Possession Schedule</a></li>
+                <li><a href="/blog/development-update-december-2026/">December 2026 Development Update</a></li>
+                <li><a href="/blog/faisal-town-phase-2-vs-capital-smart-city/">Faisal Town Phase 2 vs Capital Smart City</a></li>
+                <li><a href="/blog/how-to-verify-faisal-town-phase-2-plot-file/">How to Verify Your Plot File</a></li>
+                <li><a href="/balloting-possession/">Balloting &amp; Possession Schedule</a></li>
               </ul>
             </div>
           </div>

@@ -3,7 +3,7 @@
 
 def _make_article(slug, title, desc, category, dt, intro, h2_1, bullets_1, h2_2, body_2, links):
     b_html = "".join(f"<li>{b}</li>" for b in bullets_1)
-    l_html = "".join(f'<li><a href="../../{href}">{lbl}</a></li>' for href, lbl in links)
+    l_html = "".join(f'<li><a href="/{href}">{lbl}</a></li>' for href, lbl in links)
     html = f"""
     <p>{intro}</p>
     <h2>{h2_1}</h2>

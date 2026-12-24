@@ -189,11 +189,11 @@ def layout(rel_path, title, description, canonical_slug, body_html, breadcrumbs=
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="icon" href="{prefix}favicon.ico" sizes="any">
-  <link rel="icon" type="image/png" sizes="32x32" href="{prefix}assets/images/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="{prefix}assets/images/favicon-192x192.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="{prefix}assets/images/apple-touch-icon.png">
-  <link rel="stylesheet" href="{prefix}assets/css/styles.css">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/images/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/css/styles.css">
   {schema_tags}
 </head>
 <body>
@@ -207,32 +207,32 @@ def layout(rel_path, title, description, canonical_slug, body_html, breadcrumbs=
 
   <header class="site-header">
     <div class="container nav-inner">
-      <a class="brand" href="{prefix}index.html" aria-label="Faisal Town Phase 2 Home">
+      <a class="brand" href="/" aria-label="Faisal Town Phase 2 Home">
         <img src="{prefix}assets/images/logo.webp" alt="Faisal Town Group Logo" width="160" height="48" style="height:44px;width:auto;">
       </a>
       <button id="mobile-nav-toggle" class="mobile-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle Menu">☰</button>
       <ul id="primary-nav" class="nav-links">
-        <li><a href="{prefix}index.html">Home</a></li>
+        <li><a href="/">Home</a></li>
         <li class="nav-dropdown">
-          <a href="{prefix}master-plan/index.html">Sectors ▾</a>
+          <a href="//master-plan/">Sectors ▾</a>
           <ul class="nav-dropdown-menu">
-            <li><a href="{prefix}sectors/sector-o-model-block/index.html">Sector O (Model Block)</a></li>
-            <li><a href="{prefix}sectors/sector-w-ring-road-block/index.html">Sector W (Ring Road Block)</a></li>
-            <li><a href="{prefix}sectors/sector-t/index.html">Sector T</a></li>
-            <li><a href="{prefix}sectors/sector-p-caladan/index.html">Sector P (The Caladan)</a></li>
-            <li><a href="{prefix}sectors/sector-x-executive/index.html">Sector X (Executive District)</a></li>
-            <li><a href="{prefix}sectors/n-block/index.html">N Block</a></li>
-            <li><a href="{prefix}sectors/k-block/index.html">K Block</a></li>
-            <li><a href="{prefix}sectors/overseas-enclave/index.html">Overseas Enclave</a></li>
-            <li><a href="{prefix}sectors/commercial-plots/index.html">Commercial Plots (B+G+6)</a></li>
+            <li><a href="//sectors/sector-o-model-block/">Sector O (Model Block)</a></li>
+            <li><a href="//sectors/sector-w-ring-road-block/">Sector W (Ring Road Block)</a></li>
+            <li><a href="//sectors/sector-t/">Sector T</a></li>
+            <li><a href="//sectors/sector-p-caladan/">Sector P (The Caladan)</a></li>
+            <li><a href="//sectors/sector-x-executive/">Sector X (Executive District)</a></li>
+            <li><a href="//sectors/n-block/">N Block</a></li>
+            <li><a href="//sectors/k-block/">K Block</a></li>
+            <li><a href="//sectors/overseas-enclave/">Overseas Enclave</a></li>
+            <li><a href="//sectors/commercial-plots/">Commercial Plots (B+G+6)</a></li>
           </ul>
         </li>
-        <li><a href="{prefix}payment-plan/index.html">Payment Plan</a></li>
-        <li><a href="{prefix}location/index.html">Location Map</a></li>
-        <li><a href="{prefix}master-plan/index.html">Master Plan</a></li>
-        <li><a href="{prefix}noc/index.html">NOC Status</a></li>
-        <li><a href="{prefix}blog/index.html">Updates</a></li>
-        <li><a class="nav-cta" href="{prefix}contact/index.html">Book Site Visit</a></li>
+        <li><a href="//payment-plan/">Payment Plan</a></li>
+        <li><a href="//location/">Location Map</a></li>
+        <li><a href="//master-plan/">Master Plan</a></li>
+        <li><a href="//noc/">NOC Status</a></li>
+        <li><a href="//blog/">Updates</a></li>
+        <li><a class="nav-cta" href="//contact/">Book Site Visit</a></li>
       </ul>
     </div>
   </header>
@@ -253,31 +253,31 @@ def layout(rel_path, title, description, canonical_slug, body_html, breadcrumbs=
         <div>
           <h4>Quick Links</h4>
           <ul>
-            <li><a href="{prefix}payment-plan/index.html">Payment Plan 2026–2027</a></li>
-            <li><a href="{prefix}location/index.html">Location &amp; Connectivity</a></li>
-            <li><a href="{prefix}master-plan/index.html">Master Plan &amp; Map</a></li>
-            <li><a href="{prefix}noc/index.html">NOC &amp; Legal Status</a></li>
-            <li><a href="{prefix}about/index.html">About Zedem International</a></li>
+            <li><a href="//payment-plan/">Payment Plan 2026–2027</a></li>
+            <li><a href="//location/">Location &amp; Connectivity</a></li>
+            <li><a href="//master-plan/">Master Plan &amp; Map</a></li>
+            <li><a href="//noc/">NOC &amp; Legal Status</a></li>
+            <li><a href="//about/">About Zedem International</a></li>
           </ul>
         </div>
         <div>
           <h4>Popular Sectors</h4>
           <ul>
-            <li><a href="{prefix}sectors/sector-o-model-block/index.html">Sector O (Model Block)</a></li>
-            <li><a href="{prefix}sectors/sector-w-ring-road-block/index.html">Sector W (Ring Road)</a></li>
-            <li><a href="{prefix}sectors/sector-p-caladan/index.html">Sector P (The Caladan)</a></li>
-            <li><a href="{prefix}sectors/overseas-enclave/index.html">Overseas Enclave</a></li>
-            <li><a href="{prefix}sectors/commercial-plots/index.html">Commercial Plots</a></li>
+            <li><a href="//sectors/sector-o-model-block/">Sector O (Model Block)</a></li>
+            <li><a href="//sectors/sector-w-ring-road-block/">Sector W (Ring Road)</a></li>
+            <li><a href="//sectors/sector-p-caladan/">Sector P (The Caladan)</a></li>
+            <li><a href="//sectors/overseas-enclave/">Overseas Enclave</a></li>
+            <li><a href="//sectors/commercial-plots/">Commercial Plots</a></li>
           </ul>
         </div>
         <div>
           <h4>Resources &amp; Guides</h4>
           <ul>
-            <li><a href="{prefix}assets/pdfs/faisal-town-phase-2-payment-plan-2026-2027.pdf" download>Payment Plan PDF</a></li>
-            <li><a href="{prefix}assets/pdfs/faisal-town-phase-2-master-plan-overview.pdf" download>Master Plan PDF</a></li>
-            <li><a href="{prefix}blog/how-to-verify-faisal-town-phase-2-plot-file/index.html">File Verification Guide</a></li>
-            <li><a href="{prefix}blog/development-update-december-2026/index.html">Dec 2026 Development Update</a></li>
-            <li><a href="{prefix}contact/index.html">Contact Desk</a></li>
+            <li><a href="/assets/pdfs/faisal-town-phase-2-payment-plan-2026-2027.pdf" download>Payment Plan PDF</a></li>
+            <li><a href="/assets/pdfs/faisal-town-phase-2-master-plan-overview.pdf" download>Master Plan PDF</a></li>
+            <li><a href="//blog/how-to-verify-faisal-town-phase-2-plot-file/">File Verification Guide</a></li>
+            <li><a href="//blog/development-update-december-2026/">Dec 2026 Development Update</a></li>
+            <li><a href="//contact/">Contact Desk</a></li>
           </ul>
         </div>
       </div>
@@ -331,15 +331,15 @@ def build_all():
     ]
 
     sectors_cards = [
-        ("Sector O (Model Block)", "Flagship residential & B+G+6 commercial hub with fast-track development.", "sectors/sector-o-model-block/index.html", "Most Popular"),
-        ("Sector W (Ring Road Block)", "Direct proximity to Rawalpindi Ring Road and M-2 Motorway.", "sectors/sector-w-ring-road-block/index.html", "High ROI"),
-        ("Sector P (The Caladan)", "Discounted launch rates starting at PKR 25,000 registration.", "sectors/sector-p-caladan/index.html", "New Launch"),
-        ("Sector T", "Prime Model Block extension near Thalian Interchange.", "sectors/sector-t/index.html", "Model Block"),
-        ("Sector X (Executive District)", "Adjacent to Overseas Enclave with wide boulevards.", "sectors/sector-x-executive/index.html", "Executive"),
-        ("Overseas Enclave", "Dedicated international-standard gated block for overseas Pakistanis.", "sectors/overseas-enclave/index.html", "Overseas"),
-        ("N Block", "Connected via 365ft Main Boulevard near the Central Business District.", "sectors/n-block/index.html", "Central"),
-        ("K Block", "Affordable 5.56 Marla to 2 Kanal plots on 42 monthly installments.", "sectors/k-block/index.html", "Residential"),
-        ("Commercial Plots (B+G+6)", "Gateway & 350ft Main Boulevard high-rise commercial plots.", "sectors/commercial-plots/index.html", "Commercial"),
+        ("Sector O (Model Block)", "Flagship residential & B+G+6 commercial hub with fast-track development.", "/sectors/sector-o-model-block/", "Most Popular"),
+        ("Sector W (Ring Road Block)", "Direct proximity to Rawalpindi Ring Road and M-2 Motorway.", "/sectors/sector-w-ring-road-block/", "High ROI"),
+        ("Sector P (The Caladan)", "Discounted launch rates starting at PKR 25,000 registration.", "/sectors/sector-p-caladan/", "New Launch"),
+        ("Sector T", "Prime Model Block extension near Thalian Interchange.", "/sectors/sector-t/", "Model Block"),
+        ("Sector X (Executive District)", "Adjacent to Overseas Enclave with wide boulevards.", "/sectors/sector-x-executive/", "Executive"),
+        ("Overseas Enclave", "Dedicated international-standard gated block for overseas Pakistanis.", "/sectors/overseas-enclave/", "Overseas"),
+        ("N Block", "Connected via 365ft Main Boulevard near the Central Business District.", "/sectors/n-block/", "Central"),
+        ("K Block", "Affordable 5.56 Marla to 2 Kanal plots on 42 monthly installments.", "/sectors/k-block/", "Residential"),
+        ("Commercial Plots (B+G+6)", "Gateway & 350ft Main Boulevard high-rise commercial plots.", "/sectors/commercial-plots/", "Commercial"),
     ]
     cards_html = "\n".join(
         f"""<article class="card">
@@ -359,8 +359,8 @@ def build_all():
           <h1>Faisal Town Phase 2 Islamabad — Payment Plan, Location &amp; Master Plan</h1>
           <p class="lead">Located at Thalian Interchange on the M-2 Motorway with direct access to Rawalpindi Ring Road and New Islamabad International Airport. Explore verified 2026–2027 plot rates, sector guides, and downloadable PDFs.</p>
           <div class="hero-actions">
-            <a class="btn btn-gold" href="payment-plan/index.html">View 2026 Payment Plan</a>
-            <a class="btn btn-outline-light" href="assets/pdfs/faisal-town-phase-2-payment-plan-2026-2027.pdf" download>Download Rate Sheet PDF</a>
+            <a class="btn btn-gold" href="/payment-plan/">View 2026 Payment Plan</a>
+            <a class="btn btn-outline-light" href="/assets/pdfs/faisal-town-phase-2-payment-plan-2026-2027.pdf" download>Download Rate Sheet PDF</a>
           </div>
           <div class="hero-stats">
             <div><span class="stat-val">80,000+ Kanals</span><span class="stat-lbl">Total Master-Planned Land</span></div>
@@ -369,7 +369,7 @@ def build_all():
           </div>
         </div>
         <div class="hero-media">
-          <img src="assets/images/hero-margalla-boulevard.webp" alt="Faisal Town Phase 2 Islamabad landscaped main boulevard with Margalla Hills view" width="1280" height="720" loading="eager">
+          <img src="/assets/images/hero-margalla-boulevard.webp" alt="Faisal Town Phase 2 Islamabad landscaped main boulevard with Margalla Hills view" width="1280" height="720" loading="eager">
         </div>
       </div>
     </section>
@@ -413,10 +413,10 @@ def build_all():
             <li><strong>Rawalpindi Ring Road:</strong> Direct interchange connectivity</li>
             <li><strong>Capital Smart City &amp; Top City-1:</strong> 5–12 minutes nearby</li>
           </ul>
-          <a class="btn btn-primary" href="location/index.html">Open Interactive Location Guide</a>
+          <a class="btn btn-primary" href="/location/">Open Interactive Location Guide</a>
         </div>
         <div class="card" style="padding:0.75rem;">
-          <img src="assets/images/location-thalian-map.webp" alt="Faisal Town Phase 2 location connectivity map near Thalian Interchange and M-2 Motorway" width="1280" height="720" loading="lazy">
+          <img src="/assets/images/location-thalian-map.webp" alt="Faisal Town Phase 2 location connectivity map near Thalian Interchange and M-2 Motorway" width="1280" height="720" loading="lazy">
         </div>
       </div>
     </section>
@@ -424,7 +424,7 @@ def build_all():
     <section class="section section-alt">
       <div class="container grid-2" style="align-items:center;">
         <div class="card" style="padding:0.75rem;">
-          <img src="assets/images/master-plan-map.webp" alt="Faisal Town Phase 2 master plan aerial layout of sectors A to X" width="1280" height="720" loading="lazy">
+          <img src="/assets/images/master-plan-map.webp" alt="Faisal Town Phase 2 master plan aerial layout of sectors A to X" width="1280" height="720" loading="lazy">
         </div>
         <div>
           <span class="eyebrow">80,000 to 200,000 Kanals Vision</span>
@@ -437,8 +437,8 @@ def build_all():
             <li><strong>Commercial Zones:</strong> B+G+6 high-rise approved commercial plots</li>
           </ul>
           <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
-            <a class="btn btn-primary" href="master-plan/index.html">View Full Master Plan</a>
-            <a class="btn btn-outline" href="assets/pdfs/faisal-town-2-official-master-plan.pdf" download>Download Official Master Plan PDF (11 MB)</a>
+            <a class="btn btn-primary" href="/master-plan/">View Full Master Plan</a>
+            <a class="btn btn-outline" href="/assets/pdfs/faisal-town-2-official-master-plan.pdf" download>Download Official Master Plan PDF (11 MB)</a>
           </div>
         </div>
       </div>
@@ -450,10 +450,10 @@ def build_all():
           <span class="eyebrow">High-Rise Investment</span>
           <h2>Commercial Plots &amp; 350ft Main Boulevard</h2>
           <p>Approved for Basement + Ground + 6 Floors (B+G+6), Faisal Town Phase 2 commercial zones offer Gateway Commercials and 350ft Main Boulevard plots on 48 monthly installments.</p>
-          <a class="btn btn-primary" href="sectors/commercial-plots/index.html">Explore Commercial Rates</a>
+          <a class="btn btn-primary" href="/sectors/commercial-plots/">Explore Commercial Rates</a>
         </div>
         <div class="card" style="padding:0.75rem;">
-          <img src="assets/images/commercial-boulevard.webp" alt="Faisal Town Phase 2 350ft commercial boulevard B+G+6 plaza" width="1280" height="720" loading="lazy">
+          <img src="/assets/images/commercial-boulevard.webp" alt="Faisal Town Phase 2 350ft commercial boulevard B+G+6 plaza" width="1280" height="720" loading="lazy">
         </div>
       </div>
     </section>
@@ -469,19 +469,19 @@ def build_all():
             <span class="card-tag gold">Dec 2026 Update</span>
             <h3>December 2026 Development &amp; Earthwork Progress</h3>
             <p>Latest machinery deployment, Sector O &amp; T leveling, and Ring Road connectivity milestones.</p>
-            <a href="blog/development-update-december-2026/index.html">Read Update →</a>
+            <a href="/blog/development-update-december-2026/">Read Update →</a>
           </article>
           <article class="card">
             <span class="card-tag">Comparison</span>
             <h3>Faisal Town Phase 2 vs Capital Smart City</h3>
             <p>Side-by-side comparison of location, payment plans, developer track record, and ROI potential.</p>
-            <a href="blog/faisal-town-phase-2-vs-capital-smart-city/index.html">Read Comparison →</a>
+            <a href="/blog/faisal-town-phase-2-vs-capital-smart-city/">Read Comparison →</a>
           </article>
           <article class="card">
             <span class="card-tag">Buyer Guide</span>
             <h3>How to Verify Your Plot File Before Buying</h3>
             <p>Step-by-step verification checklist at Zedem International head office and member portal.</p>
-            <a href="blog/how-to-verify-faisal-town-phase-2-plot-file/index.html">Read Guide →</a>
+            <a href="/blog/how-to-verify-faisal-town-phase-2-plot-file/">Read Guide →</a>
           </article>
         </div>
       </div>
@@ -521,7 +521,7 @@ def build_all():
     pp_body = f"""
     <section class="page-hero">
       <div class="container">
-        <div class="breadcrumbs"><a href="../index.html">Home</a> / Payment Plan 2026–2027</div>
+        <div class="breadcrumbs"><a href="/">Home</a> / Payment Plan 2026–2027</div>
         <h1>Faisal Town Phase 2 Payment Plan 2026–2027</h1>
         <p>Complete revised residential and commercial installment schedules effective November 2, 2026, including 15% lump-sum discount and prime location charges.</p>
       </div>
@@ -529,7 +529,7 @@ def build_all():
     <section class="section">
       <div class="container">
         <div class="callout">
-          <strong>Download Official Rate Sheet:</strong> Need an offline copy for family or overseas investors? <a href="../assets/pdfs/faisal-town-phase-2-payment-plan-2026-2027.pdf" download><strong>Download Payment Plan PDF →</strong></a>
+          <strong>Download Official Rate Sheet:</strong> Need an offline copy for family or overseas investors? <a href="/assets/pdfs/faisal-town-phase-2-payment-plan-2026-2027.pdf" download><strong>Download Payment Plan PDF →</strong></a>
         </div>
         {render_calc()}
         <h2 style="margin-top:3rem;">1. Model Block (Sectors O, Q, R, T), Sector W &amp; K Block</h2>
@@ -540,11 +540,11 @@ def build_all():
         {render_table(COMMERCIAL_RATES, col1="Commercial Category")}
         <h2 style="margin-top:3rem;">Official Sector Payment Plan Sheets</h2>
         <div class="grid-3">
-          <div class="card" style="padding:0.75rem;"><img src="../assets/images/plans/sector-o-model-block.webp" alt="Faisal Town Phase 2 Sector O Model Block Official Payment Plan" loading="lazy"><p style="margin:0.6rem 0 0;font-weight:600;">Sector O (Model Block)</p></div>
-          <div class="card" style="padding:0.75rem;"><img src="../assets/images/plans/sector-w.webp" alt="Faisal Town Phase 2 Sector W Ring Road Block Payment Plan" loading="lazy"><p style="margin:0.6rem 0 0;font-weight:600;">Sector W (Ring Road Block)</p></div>
-          <div class="card" style="padding:0.75rem;"><img src="../assets/images/plans/sector-p.webp" alt="Faisal Town Phase 2 Sector P The Caladan Payment Plan" loading="lazy"><p style="margin:0.6rem 0 0;font-weight:600;">Sector P (The Caladan)</p></div>
-          <div class="card" style="padding:0.75rem;"><img src="../assets/images/plans/sector-t.webp" alt="Faisal Town Phase 2 Sector T Payment Plan" loading="lazy"><p style="margin:0.6rem 0 0;font-weight:600;">Sector T</p></div>
-          <div class="card" style="padding:0.75rem;"><img src="../assets/images/plans/n-block-payment-plan.webp" alt="Faisal Town Phase 2 N Block Payment Plan" loading="lazy"><p style="margin:0.6rem 0 0;font-weight:600;">N Block</p></div>
+          <div class="card" style="padding:0.75rem;"><img src="/assets/images/plans/sector-o-model-block.webp" alt="Faisal Town Phase 2 Sector O Model Block Official Payment Plan" loading="lazy"><p style="margin:0.6rem 0 0;font-weight:600;">Sector O (Model Block)</p></div>
+          <div class="card" style="padding:0.75rem;"><img src="/assets/images/plans/sector-w.webp" alt="Faisal Town Phase 2 Sector W Ring Road Block Payment Plan" loading="lazy"><p style="margin:0.6rem 0 0;font-weight:600;">Sector W (Ring Road Block)</p></div>
+          <div class="card" style="padding:0.75rem;"><img src="/assets/images/plans/sector-p.webp" alt="Faisal Town Phase 2 Sector P The Caladan Payment Plan" loading="lazy"><p style="margin:0.6rem 0 0;font-weight:600;">Sector P (The Caladan)</p></div>
+          <div class="card" style="padding:0.75rem;"><img src="/assets/images/plans/sector-t.webp" alt="Faisal Town Phase 2 Sector T Payment Plan" loading="lazy"><p style="margin:0.6rem 0 0;font-weight:600;">Sector T</p></div>
+          <div class="card" style="padding:0.75rem;"><img src="/assets/images/plans/n-block-payment-plan.webp" alt="Faisal Town Phase 2 N Block Payment Plan" loading="lazy"><p style="margin:0.6rem 0 0;font-weight:600;">N Block</p></div>
         </div>
         {expand_payment_plan_extra()}
         <h2 style="margin-top:3rem;">Payment Plan FAQs</h2>
@@ -570,7 +570,7 @@ def build_all():
     loc_body = f"""
     <section class="page-hero">
       <div class="container">
-        <div class="breadcrumbs"><a href="../index.html">Home</a> / Location Map</div>
+        <div class="breadcrumbs"><a href="/">Home</a> / Location Map</div>
         <h1>Faisal Town Phase 2 Location Map &amp; Connectivity</h1>
         <p>Strategically positioned at Thalian Interchange on the M-2 Motorway with direct access to Rawalpindi Ring Road, Chakri Road, and Islamabad International Airport.</p>
       </div>
@@ -594,7 +594,7 @@ def build_all():
           </div>
         </div>
         <div class="card" style="padding:0.75rem;">
-          <img src="../assets/images/location-thalian-map.webp" alt="Faisal Town Phase 2 Thalian Interchange location map" width="1280" height="720">
+          <img src="/assets/images/location-thalian-map.webp" alt="Faisal Town Phase 2 Thalian Interchange location map" width="1280" height="720">
         </div>
       </div>
       <div class="container" style="margin-top:3rem;">
@@ -625,7 +625,7 @@ def build_all():
     mp_body = f"""
     <section class="page-hero">
       <div class="container">
-        <div class="breadcrumbs"><a href="../index.html">Home</a> / Master Plan</div>
+        <div class="breadcrumbs"><a href="/">Home</a> / Master Plan</div>
         <h1>Faisal Town Phase 2 Master Plan (Sectors A to X)</h1>
         <p>Spanning 80,000+ Kanals (expandable to 200,000 Kanals), engineered by top urban planners with 350ft–365ft boulevards, underground utilities, and dedicated civic zones.</p>
       </div>
@@ -633,7 +633,7 @@ def build_all():
     <section class="section">
       <div class="container grid-2" style="align-items:center;">
         <div class="card" style="padding:0.75rem;">
-          <img src="../assets/images/master-plan-map.webp" alt="Faisal Town Phase 2 master plan aerial visualization" width="1280" height="720">
+          <img src="/assets/images/master-plan-map.webp" alt="Faisal Town Phase 2 master plan aerial visualization" width="1280" height="720">
         </div>
         <div>
           <h2>Master Plan Breakdown</h2>
@@ -644,8 +644,8 @@ def build_all():
             <li><strong>Green Coverage:</strong> Dedicated parks, jogging tracks, and green belts in every sector.</li>
           </ul>
           <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
-            <a class="btn btn-primary" href="../assets/pdfs/faisal-town-2-official-master-plan.pdf" download>Download Official Master Plan PDF (11 MB)</a>
-            <a class="btn btn-outline" href="../assets/pdfs/faisal-town-phase-2-master-plan-overview.pdf" download>Quick Overview PDF</a>
+            <a class="btn btn-primary" href="/assets/pdfs/faisal-town-2-official-master-plan.pdf" download>Download Official Master Plan PDF (11 MB)</a>
+            <a class="btn btn-outline" href="/assets/pdfs/faisal-town-phase-2-master-plan-overview.pdf" download>Quick Overview PDF</a>
           </div>
         </div>
       </div>
@@ -675,7 +675,7 @@ def build_all():
     noc_body = f"""
     <section class="page-hero">
       <div class="container">
-        <div class="breadcrumbs"><a href="../index.html">Home</a> / NOC Status</div>
+        <div class="breadcrumbs"><a href="/">Home</a> / NOC Status</div>
         <h1>Faisal Town Phase 2 NOC &amp; Legal Verification Guide</h1>
         <p>Transparent overview of RDA jurisdiction, land acquisition, and how buyers can verify plot files safely before making any payment.</p>
       </div>
@@ -712,7 +712,7 @@ def build_all():
     about_body = f"""
     <section class="page-hero">
       <div class="container">
-        <div class="breadcrumbs"><a href="../index.html">Home</a> / About Developer</div>
+        <div class="breadcrumbs"><a href="/">Home</a> / About Developer</div>
         <h1>About Zedem International &amp; Chaudhry Abdul Majeed</h1>
         <p>Discover the developer behind Faisal Town Phase 2 and their delivered portfolio across Islamabad and Rawalpindi.</p>
       </div>
@@ -754,7 +754,7 @@ def build_all():
     contact_body = f"""
     <section class="page-hero">
       <div class="container">
-        <div class="breadcrumbs"><a href="../index.html">Home</a> / Contact</div>
+        <div class="breadcrumbs"><a href="/">Home</a> / Contact</div>
         <h1>Contact &amp; Book a Site Visit</h1>
         <p>Request the latest plot availability, schedule a guided site tour at Thalian Interchange, or verify installment details with our desk.</p>
       </div>
@@ -966,11 +966,11 @@ def build_all():
 
     blog_cards = "\n".join(
         f"""<article class="card" data-blog-cat="{cat}">
-          <img src="../{img}" alt="{ttl}" loading="lazy" style="border-radius:8px;margin-bottom:0.85rem;aspect-ratio:16/9;object-fit:cover;">
+          <img src="/{img}" alt="{ttl}" loading="lazy" style="border-radius:8px;margin-bottom:0.85rem;aspect-ratio:16/9;object-fit:cover;">
           <span class="card-tag">{cat} • {dt}</span>
           <h3>{ttl}</h3>
           <p>{desc}</p>
-          <a href="{slug}/index.html">Read Article →</a>
+          <a href="/blog/{slug}/">Read Article →</a>
         </article>"""
         for slug, ttl, desc, dt, cat, _, img in all_posts
     )
@@ -978,7 +978,7 @@ def build_all():
     blog_hub_body = f"""
     <section class="page-hero">
       <div class="container">
-        <div class="breadcrumbs"><a href="../index.html">Home</a> / Updates &amp; Guides</div>
+        <div class="breadcrumbs"><a href="/">Home</a> / Updates &amp; Guides</div>
         <h1>Faisal Town Phase 2 Updates, Comparisons &amp; Guides ({len(all_posts)} Articles)</h1>
         <p>Explore {len(all_posts)} detailed articles covering society comparisons, motorway routes, plot ROI guides, and monthly development updates.</p>
       </div>
@@ -1024,19 +1024,19 @@ def build_all():
         art_body = f"""
         <section class="page-hero">
           <div class="container">
-            <div class="breadcrumbs"><a href="../../index.html">Home</a> / <a href="../index.html">Updates</a> / Article</div>
+            <div class="breadcrumbs"><a href="/">Home</a> / <a href="/">Updates</a> / Article</div>
             <h1>{ttl}</h1>
             <p>Published: {dt} • Reading time: 3 min</p>
           </div>
         </section>
         <section class="section">
           <div class="container" style="max-width:820px;">
-            <figure style="margin:0 0 1.75rem 0;"><img src="../../{art_img}" alt="{ttl}" style="border-radius:12px;width:100%;aspect-ratio:16/9;object-fit:cover;"></figure>
+            <figure style="margin:0 0 1.75rem 0;"><img src="/{art_img}" alt="{ttl}" style="border-radius:12px;width:100%;aspect-ratio:16/9;object-fit:cover;"></figure>
             {content_html}
             {expand_blog_article(slug, ttl, dt)}
             {shared_investor_guide_block('../../')}
             <div class="callout">
-              <strong>Need Latest Rates?</strong> Check the <a href="../../payment-plan/index.html">2026–2027 Payment Plan &amp; Calculator</a> or <a href="../../contact/index.html">Book a Site Visit</a>.
+              <strong>Need Latest Rates?</strong> Check the <a href="/payment-plan/">2026–2027 Payment Plan &amp; Calculator</a> or <a href="/contact/">Book a Site Visit</a>.
             </div>
           </div>
         </section>
@@ -1085,7 +1085,14 @@ Sitemap: {DOMAIN}/sitemap.xml
         f.write(robots_txt)
 
     # 7. .HTACCESS (LiteSpeed / Apache cPanel performance + caching + clean HTTPS)
-    htaccess = """# Performance & SEO Optimization for cPanel / LiteSpeed
+    htaccess = r"""# Clean URLs: 301 redirect /index.html and /*/index.html to clean trailing-slash URLs
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.html[\s?] [NC]
+  RewriteRule ^(.*)/?index\.html$ /$1 [R=301,L]
+</IfModule>
+
+# Performance & SEO Optimization for cPanel / LiteSpeed
 <IfModule mod_deflate.c>
   AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css application/javascript application/json image/svg+xml
 </IfModule>
