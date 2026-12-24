@@ -1,21 +1,21 @@
 /* Faisal Town Phase 2 — High-Speed SEO-First Design System */
 :root {
-  --emerald-950: #08231b;
-  --emerald-900: #0d3b2e;
-  --emerald-800: #145240;
-  --emerald-700: #1b6b54;
-  --emerald-100: #e7f3ef;
+  --emerald-950: #3a0008;
+  --emerald-900: #51000b;
+  --emerald-800: #720917;
+  --emerald-700: #941223;
+  --emerald-100: #faecee;
   --gold-600: #b0871c;
   --gold-500: #c59b27;
   --gold-100: #fbf6e6;
-  --bg-page: #faf9f6;
+  --bg-page: #fcfafa;
   --bg-surface: #ffffff;
-  --bg-subtle: #f2f0ea;
-  --text-main: #1a2421;
-  --text-muted: #52615c;
-  --border-light: #e2dfd7;
-  --shadow-sm: 0 2px 8px rgba(13, 59, 46, 0.06);
-  --shadow-md: 0 10px 30px rgba(13, 59, 46, 0.1);
+  --bg-subtle: #f5eff0;
+  --text-main: #1f1618;
+  --text-muted: #5c4e50;
+  --border-light: #e8dfe0;
+  --shadow-sm: 0 2px 8px rgba(81, 0, 11, 0.06);
+  --shadow-md: 0 10px 30px rgba(81, 0, 11, 0.12);
   --radius-sm: 6px;
   --radius-md: 12px;
   --radius-lg: 18px;
