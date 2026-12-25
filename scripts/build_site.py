@@ -11,9 +11,10 @@ from core_content_helper import (
     expand_contact_extra, expand_blog_article, shared_investor_guide_block
 )
 
-ROOT = "/home/antigravity/faisal-town-phase-2"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOMAIN = "https://faisaltowns.com"
-TODAY = "2026-12-24"
+from datetime import datetime, timezone
+TODAY = datetime.now(timezone.utc).strftime("%Y-%m-%d")
 
 STANDARD_RATES = [
     ("5.56 Marla (25×50)", "PKR 3,995,000", "PKR 1,475,000", "PKR 60,000 × 42", "PKR 3,380,000"),

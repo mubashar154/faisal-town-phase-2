@@ -13,6 +13,12 @@ PUBLISHED_FILE = os.path.join(SCRIPTS_DIR, "published_posts.json")
 BLOG_IMG_DIR = os.path.join(ROOT, "assets", "images", "blog")
 
 
+def _save_webp(raw_bytes, out_webp):
+    from PIL import Image
+    im = Image.open(BytesIO(raw_bytes)).convert("RGB")
+    im.save(out_webp, "WEBP", quality=84, method=6)
+
+
 def generate_gemini_image(slug, title, category):
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     os.makedirs(BLOG_IMG_DIR, exist_ok=True)
@@ -27,29 +33,53 @@ def generate_gemini_image(slug, title, category):
         f"Clean, photorealistic editorial real estate illustration for an article titled '{title}' "
         f"in category '{category}' about Faisal Town Phase 2 Islamabad Pakistan. "
         f"Modern landscaped housing society boulevard, Margalla Hills in background, golden hour light, "
-        f"emerald green and warm gold architectural tones, crisp 16:9 composition, no text, no watermarks."
+        f"emerald and deep maroon architectural accents, crisp 16:9 composition, no text, no watermarks."
     )
 
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/imagen-3.0-generate-002:predict?key={api_key}"
-    payload = json.dumps({
-        "instances": [{"prompt": prompt}],
-        "parameters": {"sampleCount": 1, "aspectRatio": "16:9"}
-    }).encode("utf-8")
+    # Try Gemini native image generation models first, then Imagen 4
+    gemini_models = [
+        "gemini-2.5-flash-image",
+        "gemini-2.0-flash-exp-image-generation",
+    ]
+    for model in gemini_models:
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
+        payload = json.dumps({
+            "contents": [{"parts": [{"text": prompt}]}],
+            "generationConfig": {"responseModalities": ["IMAGE"]}
+        }).encode("utf-8")
+        try:
+            req = urllib.request.Request(url, data=payload, headers={"Content-Type": "application/json"})
+            with urllib.request.urlopen(req, timeout=60) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+            parts = data["candidates"][0]["content"]["parts"]
+            for part in parts:
+                inline = part.get("inlineData") or part.get("inline_data")
+                if inline and inline.get("data"):
+                    _save_webp(base64.b64decode(inline["data"]), out_webp)
+                    print(f"Generated WebP via {model}: {rel_img}")
+                    return rel_img
+        except Exception as e:
+            print(f"{model} failed: {e}")
 
+    # Try Imagen 4 predict endpoint
     try:
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/imagen-4.0-generate-001:predict?key={api_key}"
+        payload = json.dumps({
+            "instances": [{"prompt": prompt}],
+            "parameters": {"sampleCount": 1, "aspectRatio": "16:9"}
+        }).encode("utf-8")
         req = urllib.request.Request(url, data=payload, headers={"Content-Type": "application/json"})
-        with urllib.request.urlopen(req, timeout=45) as resp:
+        with urllib.request.urlopen(req, timeout=60) as resp:
             data = json.loads(resp.read().decode("utf-8"))
         b64 = data["predictions"][0]["bytesBase64Encoded"]
-        raw = base64.b64decode(b64)
-        from PIL import Image
-        im = Image.open(BytesIO(raw)).convert("RGB")
-        im.save(out_webp, "WEBP", quality=84, method=6)
-        print(f"Generated Gemini WebP image: {rel_img}")
+        _save_webp(base64.b64decode(b64), out_webp)
+        print(f"Generated WebP via imagen-4.0-generate-001: {rel_img}")
         return rel_img
     except Exception as e:
-        print(f"Gemini image generation failed ({e}); using fallback image.")
-        return "assets/images/hero-margalla-boulevard.webp"
+        print(f"imagen-4.0-generate-001 failed: {e}")
+
+    print("All Gemini image endpoints failed; using fallback image.")
+    return "assets/images/hero-margalla-boulevard.webp"
 
 
 def publish_next(count=1):
